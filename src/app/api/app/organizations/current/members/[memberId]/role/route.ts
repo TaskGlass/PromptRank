@@ -4,6 +4,11 @@ import { db } from "@/db";
 import { NextResponse } from "next/server";
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
+import { render } from "@react-email/components";
+import RoleChangeEmail from "@/emails/RoleChangeEmail";
+import sendMail from "@/lib/email/sendMail";
+import { organizations } from "@/db/schema/organization";
+import { users } from "@/db/schema/user";
 
 const updateRoleSchema = z.object({
   role: z.enum([OrganizationRole.enum.user, OrganizationRole.enum.admin]),
@@ -11,6 +16,7 @@ const updateRoleSchema = z.object({
 
 export const PATCH = withOrganizationAuthRequired(async (req, context) => {
   const currentOrganization = await context.session.organization;
+  const currentUser = await context.session.user;
   const params = await context.params;
   const memberId = params.memberId as string;
 
@@ -19,8 +25,13 @@ export const PATCH = withOrganizationAuthRequired(async (req, context) => {
 
     // Check if the target member exists and is not the owner
     const targetMember = await db
-      .select()
+      .select({
+        userId: organizationMemberships.userId,
+        role: organizationMemberships.role,
+        email: users.email,
+      })
       .from(organizationMemberships)
+      .innerJoin(users, eq(users.id, organizationMemberships.userId))
       .where(
         and(
           eq(organizationMemberships.userId, memberId),
@@ -44,6 +55,18 @@ export const PATCH = withOrganizationAuthRequired(async (req, context) => {
       );
     }
 
+    // Get organization details
+    const org = await db
+      .select()
+      .from(organizations)
+      .where(eq(organizations.id, currentOrganization.id))
+      .limit(1)
+      .then((orgs) => orgs[0]);
+
+    if (!org) {
+      throw new Error("Organization not found");
+    }
+
     // Update the role
     await db
       .update(organizationMemberships)
@@ -54,6 +77,21 @@ export const PATCH = withOrganizationAuthRequired(async (req, context) => {
           eq(organizationMemberships.organizationId, currentOrganization.id)
         )
       );
+
+    // Send role change email
+    const html = await render(
+      RoleChangeEmail({
+        workspaceName: org.name,
+        newRole: role,
+        changedByName: currentUser.name || "A team member",
+      })
+    );
+
+    await sendMail(
+      targetMember.email,
+      `Your role has been updated in ${org.name}`,
+      html
+    );
 
     return NextResponse.json({
       message: "Role updated successfully",
