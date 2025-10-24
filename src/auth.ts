@@ -42,20 +42,30 @@ const emailProvider: EmailConfig = {
   type: "email",
   name: "Email",
   async sendVerificationRequest(params) {
-    if (process.env.NODE_ENV === "development") {
-      console.log(
-        `Magic link for ${params.identifier}: ${params.url} expires at ${params.expires}`
+    try {
+      if (process.env.NODE_ENV === "development") {
+        console.log(
+          `Magic link for ${params.identifier}: ${params.url} expires at ${params.expires}`
+        );
+      }
+      const html = await render(
+        MagicLinkEmail({ url: params.url, expiresAt: params.expires })
       );
-    }
-    const html = await render(
-      MagicLinkEmail({ url: params.url, expiresAt: params.expires })
-    );
 
-    await sendMail(
-      params.identifier,
-      `Sign in to ${appConfig.projectName}`,
-      html
-    );
+      await sendMail(
+        params.identifier,
+        `Sign in to ${appConfig.projectName}`,
+        html
+      );
+    } catch (error) {
+      console.error("Email sending error:", error);
+      // Don't throw the error in development, just log it
+      if (process.env.NODE_ENV === "development") {
+        console.log("Magic link (fallback):", params.url);
+      } else {
+        throw error;
+      }
+    }
   },
 };
 

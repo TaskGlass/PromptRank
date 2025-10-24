@@ -1,29 +1,29 @@
 import { AppConfigPublic } from "./types";
 
 export const appConfig: AppConfigPublic = {
-  projectName: "Indie Kit",
-  projectSlug: "indie-kit",
+  projectName: "PromptRank",
+  projectSlug: "PromptRank",
   keywords: [
-    "Indie Kit",
-    "NextJS Boilerplate",
-    "NextJS SaaS",
-    "NextJS Starter Kit",
-    "SaaS Boilerplate",
-    "SaaS Starter Kit",
-    "Indie Kit Pro",
+    "PromptRank",
+    "AEO Keywords",
+    "Rank in ChatGPT",
+    "Get Your Brand Mentioned",
+    "Answer in ChatGPT",
+    "AEO Keywords",
+    "Get menitoined in ChatGPT",
   ],
   description:
-    "Indie Kit is a NextJS starter kit for building your own SaaS in hours.",
+    "PromptRank is a tool that helps you get your brand mentioned in ChatGPT, Claude, Gemini, and more.",
   legal: {
     address: {
-      street: "Plot No 337, Workyard, Phase 2, Industrial Business &amp; Park",
-      city: "Chandigarh",
-      state: "Punjab",
-      postalCode: "160002",
-      country: "India",
+      street: "1 Scott Street",
+      city: "Toronto",
+      state: "Ontario",
+      postalCode: "M5E 1A1",
+      country: "Canada",
     },
-    email: "ssent.hq@gmail.com",
-    phone: "+91 9876543210",
+    email: "support@promptrank.ai",
+    phone: "+1 519-732-4667",
   },
   social: {
     twitter: "https://twitter.com/cjsingg",
@@ -33,8 +33,8 @@ export const appConfig: AppConfigPublic = {
     youtube: "https://youtube.com/-",
   },
   email: {
-    senderName: "Indie Kit",
-    senderEmail: "ssent.hq@gmail.com",
+    senderName: "PromptRank",
+    senderEmail: "support@promptrank.ai",
   },
   auth: {
     enablePasswordAuth: false, // Set to true to enable password authentication

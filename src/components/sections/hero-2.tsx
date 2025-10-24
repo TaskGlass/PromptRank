@@ -10,11 +10,10 @@ const Hero2 = () => {
       <div className="container text-center">
         <div className="mx-auto flex max-w-(--breakpoint-lg) flex-col gap-6">
           <h1 className="text-3xl font-extrabold lg:text-6xl">
-            Generate your website in minutes with AI in your browser
+            Get Your Brand Mentioned in ChatGPT, Claude, Gemini, and more.
           </h1>
           <p className="text-balance text-muted-foreground lg:text-lg">
-            We are a team of developers who are passionate about creating
-            beautiful and functional websites with AI in your browser.
+            Find keywords, generate content, and get your brand mentioned in ChatGPT.
           </p>
         </div>
         <Button size="lg" className="mt-10">
