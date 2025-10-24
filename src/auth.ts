@@ -42,12 +42,23 @@ const emailProvider: EmailConfig = {
   type: "email",
   name: "Email",
   async sendVerificationRequest(params) {
+    console.log("🔐 sendVerificationRequest called with:", {
+      identifier: params.identifier,
+      url: params.url,
+      expires: params.expires,
+      nodeEnv: process.env.NODE_ENV
+    });
+    
     try {
       if (process.env.NODE_ENV === "development") {
-        console.log(
-          `Magic link for ${params.identifier}: ${params.url} expires at ${params.expires}`
-        );
+        console.log("📧 DEVELOPMENT MODE - Magic link:");
+        console.log(`   Email: ${params.identifier}`);
+        console.log(`   Link: ${params.url}`);
+        console.log(`   Expires: ${params.expires}`);
+        console.log("📧 END MAGIC LINK");
+        return; // Early return in development
       }
+      
       const html = await render(
         MagicLinkEmail({ url: params.url, expiresAt: params.expires })
       );
@@ -58,10 +69,10 @@ const emailProvider: EmailConfig = {
         html
       );
     } catch (error) {
-      console.error("Email sending error:", error);
+      console.error("❌ Email sending error:", error);
       // Don't throw the error in development, just log it
       if (process.env.NODE_ENV === "development") {
-        console.log("Magic link (fallback):", params.url);
+        console.log("📧 Magic link (fallback):", params.url);
       } else {
         throw error;
       }
@@ -99,7 +110,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   },
   callbacks: {
     async signIn() {
-      return process.env.NEXT_PUBLIC_SIGNIN_ENABLED === "true";
+      // Allow sign-in in development, or when explicitly enabled
+      return process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_SIGNIN_ENABLED === "true";
     },
     async session({ session, token }) {
       if (token.sub) {

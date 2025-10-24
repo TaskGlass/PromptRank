@@ -17,6 +17,9 @@ import {
   Map,
   CreditCard,
   Users,
+  Search,
+  Target,
+  BarChart3,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -121,27 +124,17 @@ function SidebarContent({ className, isCollapsed }: { className?: string; isColl
         <NavItem href="/app" icon={LayoutDashboard} isCollapsed={isCollapsed}>
           Dashboard
         </NavItem>
-        <NavItem href="/app/stuff" icon={Boxes} isCollapsed={isCollapsed}>
-          Stuff
+        <NavItem href="/app/keywords" icon={Search} isCollapsed={isCollapsed}>
+          Keyword Research
+        </NavItem>
+        <NavItem href="/app/brands" icon={Target} isCollapsed={isCollapsed}>
+          Brand Tracking
+        </NavItem>
+        <NavItem href="/app/analytics" icon={BarChart3} isCollapsed={isCollapsed}>
+          Analytics
         </NavItem>
         <NavItem href="/app/support" icon={LifeBuoy} isCollapsed={isCollapsed}>
           Support
-        </NavItem>
-        <NavItem
-          href="https://docs.indiekit.com"
-          icon={FileText}
-          isCollapsed={isCollapsed}
-          className="text-muted-foreground! hover:text-accent-foreground!"
-        >
-          Documentation
-        </NavItem>
-        <NavItem
-          href="https://roadmap.indiekit.com"
-          icon={Map}
-          isCollapsed={isCollapsed}
-          className="text-muted-foreground! hover:text-accent-foreground!"
-        >
-          Roadmap
         </NavItem>
       </nav>
 

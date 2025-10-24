@@ -12,6 +12,10 @@ import {
   PieChart,
   Settings2,
   SquareTerminal,
+  Search,
+  TrendingUp,
+  Eye,
+  BarChart3,
 } from "lucide-react"
 
 import { NavMain } from "@/components/nav-main"
@@ -53,7 +57,7 @@ const data = {
   ],
   navMain: [
     {
-      title: "IndieKit",
+      title: "PromptRank",
       url: "/app",
       icon: SquareTerminal,
       isActive: true,
@@ -63,54 +67,96 @@ const data = {
           url: "/app",
         },
         {
-          title: "Projects",
-          url: "/app/projects",
+          title: "Keyword Research",
+          url: "/app/keywords",
         },
         {
-          title: "User Settings",
-          url: "/app/user/settings",
-        },
-      ],
-    },
-    {
-      title: "Models",
-      url: "/app/models",
-      icon: Bot,
-      items: [
-        {
-          title: "Genesis",
-          url: "/app/models/genesis",
+          title: "Brand Tracking",
+          url: "/app/brands",
         },
         {
-          title: "Explorer",
-          url: "/app/models/explorer",
-        },
-        {
-          title: "Quantum",
-          url: "/app/models/quantum",
+          title: "Analytics",
+          url: "/app/analytics",
         },
       ],
     },
     {
-      title: "Documentation",
-      url: "/app/docs",
-      icon: BookOpen,
+      title: "AI Research",
+      url: "/app/ai-research",
+      icon: Search,
       items: [
         {
-          title: "Introduction",
-          url: "/app/docs/introduction",
+          title: "ChatGPT Analysis",
+          url: "/app/ai-research/chatgpt",
         },
         {
-          title: "Get Started",
-          url: "/app/docs/getting-started",
+          title: "Claude Analysis",
+          url: "/app/ai-research/claude",
         },
         {
-          title: "Tutorials",
-          url: "/app/docs/tutorials",
+          title: "Gemini Analysis",
+          url: "/app/ai-research/gemini",
         },
         {
-          title: "Changelog",
-          url: "/app/docs/changelog",
+          title: "Perplexity Analysis",
+          url: "/app/ai-research/perplexity",
+        },
+      ],
+    },
+    {
+      title: "Search Engines",
+      url: "/app/search-engines",
+      icon: TrendingUp,
+      items: [
+        {
+          title: "Google Ads",
+          url: "/app/search-engines/google-ads",
+        },
+        {
+          title: "Bing Ads",
+          url: "/app/search-engines/bing",
+        },
+        {
+          title: "Google Trends",
+          url: "/app/search-engines/trends",
+        },
+      ],
+    },
+    {
+      title: "Brand Monitoring",
+      url: "/app/brand-monitoring",
+      icon: Eye,
+      items: [
+        {
+          title: "Visibility Tracking",
+          url: "/app/brand-monitoring/visibility",
+        },
+        {
+          title: "Sentiment Analysis",
+          url: "/app/brand-monitoring/sentiment",
+        },
+        {
+          title: "Mention Alerts",
+          url: "/app/brand-monitoring/alerts",
+        },
+      ],
+    },
+    {
+      title: "Reports",
+      url: "/app/reports",
+      icon: BarChart3,
+      items: [
+        {
+          title: "Keyword Reports",
+          url: "/app/reports/keywords",
+        },
+        {
+          title: "Brand Reports",
+          url: "/app/reports/brands",
+        },
+        {
+          title: "Competitive Analysis",
+          url: "/app/reports/competitive",
         },
       ],
     },
@@ -124,8 +170,8 @@ const data = {
           url: "/app/settings",
         },
         {
-          title: "Team",
-          url: "/app/settings/team",
+          title: "API Keys",
+          url: "/app/settings/api-keys",
         },
         {
           title: "Billing",
@@ -179,3 +225,4 @@ export function AppSidebar({ className, ...props }: React.ComponentProps<typeof 
     </Sidebar>
   )
 }
+
